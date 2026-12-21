@@ -49,10 +49,6 @@ client.lavalink = new LavalinkManager({
   },
   playerOptions: {
     defaultSearchPlatform: "ytmsearch",
-    leaveOnEmpty: true,
-    leaveOnEnd: true,
-    leaveOnStop: true,
-    volume: 100,
   },
 });
 
