@@ -1,10 +1,13 @@
 const { buildNowPlayingMessage } = require("../../helpers/nowPlayingEmbed");
 const print = require("../../helpers/print");
+const { clearInactivityTimer } = require("../../helpers/inactivityTimer");
 
 module.exports = {
   name: "trackStart",
   isNodeEvent: false,
   async execute(player, track, payload, client) {
+    clearInactivityTimer(player);
+
     const channel = client.channels.cache.get(player.textChannelId);
     if (!channel) return;
 

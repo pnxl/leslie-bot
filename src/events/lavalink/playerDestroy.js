@@ -1,9 +1,17 @@
 const print = require("../../helpers/print");
+const { clearInactivityTimer } = require("../../helpers/inactivityTimer");
 
 module.exports = {
   name: "playerDestroy",
   isNodeEvent: false,
   async execute(player, reason, client) {
+    clearInactivityTimer(player);
+
+    if (player.emptyChannelTimeout) {
+      clearTimeout(player.emptyChannelTimeout);
+      player.emptyChannelTimeout = null;
+    }
+
     if (player.nowPlayingMessage) {
       await player.nowPlayingMessage.edit({ components: [] }).catch(() => null);
       player.nowPlayingMessage = null;

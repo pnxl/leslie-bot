@@ -27,6 +27,8 @@ module.exports = {
           );
         }
 
+        clearInactivityTimer(existingPlayer);
+
         await existingPlayer.resume();
 
         if (existingPlayer.nowPlayingMessage && existingPlayer.queue.current) {

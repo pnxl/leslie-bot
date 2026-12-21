@@ -40,8 +40,10 @@ module.exports = {
       case "music_pause_resume": {
         if (player.paused) {
           await player.resume();
+          clearInactivityTimer(player);
         } else {
           await player.pause();
+          startInactivityTimer(player, client, "playback was paused");
         }
         const updated = await buildNowPlayingMessage(
           player,

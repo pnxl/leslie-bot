@@ -1,4 +1,5 @@
 const print = require("../../helpers/print");
+const { startInactivityTimer } = require("../../helpers/inactivityTimer");
 
 module.exports = {
   name: "queueEnd",
@@ -11,6 +12,8 @@ module.exports = {
     }
 
     print.debug(`Queue ended in guild ${player.guildId}`);
+
+    startInactivityTimer(player, client, "the queue was empty");
 
     const channel = client.channels.cache.get(player.textChannelId);
     if (channel) {

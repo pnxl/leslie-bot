@@ -1,4 +1,8 @@
 const { buildNowPlayingMessage } = require("../../helpers/nowPlayingEmbed");
+const {
+  startInactivityTimer,
+  clearInactivityTimer,
+} = require("../../helpers/inactivityTimer");
 const print = require("../../helpers/print");
 
 module.exports = {
@@ -30,6 +34,7 @@ module.exports = {
 
     if (player.paused) {
       await player.resume();
+      clearInactivityTimer(player);
 
       if (player.nowPlayingMessage && player.queue.current) {
         const updated = await buildNowPlayingMessage(
@@ -51,6 +56,7 @@ module.exports = {
       );
     } else {
       await player.pause();
+      startInactivityTimer(player, client, "playback was paused");
 
       if (player.nowPlayingMessage && player.queue.current) {
         const updated = await buildNowPlayingMessage(

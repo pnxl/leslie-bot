@@ -15,8 +15,8 @@ module.exports = async (client) => {
 
   for (const folder of cmdFolder) {
     // Define the path for commands folder and filter only .js files
-    const cmdFile = readdirSync(`./src/commands/${folder}`).filter(
-      (file) => file.endsWith(".js"),
+    const cmdFile = readdirSync(`./src/commands/${folder}`).filter((file) =>
+      file.endsWith(".js"),
     );
 
     // Create arrays for event counting
@@ -26,7 +26,7 @@ module.exports = async (client) => {
       const cmd = require(`../../commands/${folder}/${file}`);
       cmdCount++;
       print.debug(
-        `The command \`${file}\` has been loaded successfully!`,
+        `The command \`${folder}/${file}\` has been loaded successfully!`,
       );
 
       try {
@@ -34,8 +34,7 @@ module.exports = async (client) => {
       } catch (err) {
         return print.error(err);
       }
-
-      print.log(`Successfully loaded ${client.commands.size} legacy commands.`);
     }
   }
+  print.log(`Successfully loaded ${client.commands.size} commands.`);
 };
