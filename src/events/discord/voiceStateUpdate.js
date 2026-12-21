@@ -2,6 +2,7 @@ const { Events } = require("discord.js");
 const print = require("../../helpers/print");
 const { clearInactivityTimer } = require("../../helpers/inactivityTimer");
 const config = require("../../../config.json");
+const { sendOrUpdateNowPlaying } = require("../../helpers/nowPlayingEmbed");
 
 const EMPTY_CHANNEL_GRACEPERIOD =
   config.emptyChannelGracePeriodInMinutes * 60 * 1000; // 1 minute
@@ -16,12 +17,7 @@ function clearEmptyChannelTimer(player) {
 
 async function refreshNowPlaying(player) {
   if (player.nowPlayingMessage && player.queue.current) {
-    const updated = await buildNowPlayingMessage(
-      player,
-      player.queue.current,
-      player.position,
-    );
-    await player.nowPlayingMessage.edit(updated).catch(() => null);
+    await sendOrUpdateNowPlaying(player, client);
   }
 }
 

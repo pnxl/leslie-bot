@@ -1,4 +1,4 @@
-const { buildNowPlayingMessage } = require("../../helpers/nowPlayingEmbed");
+const { sendOrUpdateNowPlaying } = require("../../helpers/nowPlayingEmbed");
 const print = require("../../helpers/print");
 
 module.exports = {
@@ -32,14 +32,7 @@ module.exports = {
         await existingPlayer.resume();
 
         if (existingPlayer.nowPlayingMessage && existingPlayer.queue.current) {
-          const updated = await buildNowPlayingMessage(
-            existingPlayer,
-            existingPlayer.queue.current,
-            existingPlayer.position,
-          );
-          await existingPlayer.nowPlayingMessage
-            .edit(updated)
-            .catch(() => null);
+          await sendOrUpdateNowPlaying(existingPlayer, client);
         }
 
         print.debug(
@@ -105,15 +98,7 @@ module.exports = {
       );
       await player.play();
     } else if (player.nowPlayingMessage && player.queue.current) {
-      const updated = await buildNowPlayingMessage(
-        player,
-        player.queue.current,
-        player.position,
-      );
-      await player.nowPlayingMessage.edit(updated).catch(() => null);
-      print.debug(
-        `User ${message.author.tag} updated the now playing message in guild ${message.guild.name}.`,
-      );
+      await sendOrUpdateNowPlaying(player, client);
     }
   },
 };

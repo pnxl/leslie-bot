@@ -1,4 +1,4 @@
-const { buildNowPlayingMessage } = require("../../helpers/nowPlayingEmbed");
+const { sendOrUpdateNowPlaying } = require("../../helpers/nowPlayingEmbed");
 const print = require("../../helpers/print");
 
 module.exports = {
@@ -47,15 +47,7 @@ module.exports = {
     }
 
     if (player.nowPlayingMessage && player.queue.current) {
-      const updated = await buildNowPlayingMessage(
-        player,
-        player.queue.current,
-        player.position,
-      );
-      print.debug(
-        `User ${message.author.tag} updated the now playing message in guild ${message.guild.name}.`,
-      );
-      await player.nowPlayingMessage.edit(updated).catch(() => null);
+      await sendOrUpdateNowPlaying(player, client);
     }
 
     await player.setRepeatMode(nextMode);

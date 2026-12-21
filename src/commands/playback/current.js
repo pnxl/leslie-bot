@@ -1,4 +1,4 @@
-const { buildNowPlayingMessage } = require("../../helpers/nowPlayingEmbed");
+const { sendOrUpdateNowPlaying } = require("../../helpers/nowPlayingEmbed");
 
 module.exports = {
   name: "current",
@@ -17,12 +17,6 @@ module.exports = {
       return message.reply("there is nothing playing right now!");
     }
 
-    const messagePayload = await buildNowPlayingMessage(
-      player,
-      player.queue.current,
-      player.position,
-    );
-
-    return message.reply(messagePayload);
+    await sendOrUpdateNowPlaying(player, client);
   },
 };

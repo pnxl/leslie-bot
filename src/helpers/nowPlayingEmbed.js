@@ -86,7 +86,8 @@ async function buildNowPlayingMessage(player, track, currentPosition = 0) {
   const embed = new EmbedBuilder()
     .setAuthor({ name: "now playing..." })
     .setTitle(`${title} – ${author}`)
-    .setDescription(progressText);
+    .setDescription(progressText)
+    .setTimestamp();
 
   if (uri) embed.setURL(uri);
 
@@ -118,4 +119,43 @@ async function buildNowPlayingMessage(player, track, currentPosition = 0) {
   return { embeds: [embed], components: [row] };
 }
 
-module.exports = { buildNowPlayingMessage };
+async function sendOrUpdateNowPlaying(
+  player,
+  client,
+  track = player.queue.current,
+  position = player.position,
+) {
+  if (!player || !track) return null;
+
+  const channel = client.channels.cache.get(player.textChannelId);
+  if (!channel) return null;
+
+  const messagePayload = await buildNowPlayingMessage(player, track, position);
+  const existingMsg = player.nowPlayingMessage;
+
+  // 1. If an embed exists and is still the latest message in the channel, edit it in place
+  if (existingMsg && channel.lastMessageId === existingMsg.id) {
+    try {
+      const edited = await existingMsg.edit(messagePayload);
+      player.nowPlayingMessage = edited;
+      print.debug(`Updated now playing message in guild ${player.guildId}`);
+      return edited;
+    } catch {
+      // Fallback to sending a new message if the old one was deleted
+    }
+  }
+
+  // 2. Otherwise, delete the old embed (if it still exists) and send a new one at the bottom
+  if (existingMsg) {
+    await existingMsg.delete().catch(() => null);
+    player.nowPlayingMessage = null;
+    print.debug(`Deleted old now playing message in guild ${player.guildId}`);
+  }
+
+  const sentMessage = await channel.send(messagePayload).catch(() => null);
+  print.debug(`Sent new now playing message in guild ${player.guildId}`);
+  player.nowPlayingMessage = sentMessage;
+  return sentMessage;
+}
+
+module.exports = { buildNowPlayingMessage, sendOrUpdateNowPlaying };

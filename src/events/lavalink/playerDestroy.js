@@ -1,5 +1,6 @@
 const print = require("../../helpers/print");
 const { clearInactivityTimer } = require("../../helpers/inactivityTimer");
+const { sendOrUpdateNowPlaying } = require("../../helpers/nowPlayingEmbed");
 
 module.exports = {
   name: "playerDestroy",

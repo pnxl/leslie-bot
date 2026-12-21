@@ -1,5 +1,6 @@
 const print = require("../../helpers/print");
 const { startInactivityTimer } = require("../../helpers/inactivityTimer");
+const { sendOrUpdateNowPlaying } = require("../../helpers/nowPlayingEmbed");
 
 module.exports = {
   name: "queueEnd",
