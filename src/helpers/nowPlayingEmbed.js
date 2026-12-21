@@ -71,6 +71,11 @@ function buildPlayerControls(player) {
     .setEmoji(isAutoplay ? "1584612353578770524" : "1584612356510716045")
     .setStyle(isAutoplay ? ButtonStyle.Success : ButtonStyle.Secondary);
 
+  const queueBtn = new ButtonBuilder()
+    .setCustomId("music_queue")
+    .setEmoji("1584613909753495612")
+    .setStyle(ButtonStyle.Secondary);
+
   const buttons = [pauseResumeBtn];
 
   if (hasNextTrack) {

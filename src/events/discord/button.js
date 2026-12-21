@@ -1,5 +1,6 @@
 const { Events } = require("discord.js");
 const print = require("../../helpers/print");
+const { buildQueuePage } = require("../../commands/queue/list");
 const { buildNowPlayingMessage } = require("../../helpers/nowPlayingEmbed");
 
 module.exports = {
@@ -23,6 +24,59 @@ module.exports = {
       });
     }
 
+    // Allow anyone to view the queue ephemerally without needing to be in VC
+    if (interaction.customId === "music_queue") {
+      let currentPage = 0;
+      const initial = buildQueuePage(player, currentPage);
+
+      const replyMsg = await interaction.reply({
+        embeds: initial.embeds,
+        components: initial.components,
+        ephemeral: true,
+        fetchReply: true,
+      });
+
+      if (initial.totalPages <= 1) return;
+
+      const collector = replyMsg.createMessageComponentCollector({
+        componentType: ComponentType.Button,
+        time: 60_000,
+      });
+
+      collector.on("collect", async (btnInt) => {
+        const activePlayer = interaction.client.lavalink.getPlayer(
+          interaction.guild.id,
+        );
+        if (!activePlayer || !activePlayer.queue.current) {
+          collector.stop();
+          return btnInt.update({
+            content: "the queue has ended!",
+            embeds: [],
+            components: [],
+          });
+        }
+
+        if (btnInt.customId === "queue_prev") {
+          currentPage = Math.max(0, currentPage - 1);
+        } else if (btnInt.customId === "queue_next") {
+          currentPage += 1;
+        }
+
+        const updated = buildQueuePage(activePlayer, currentPage);
+        await btnInt.update({
+          embeds: updated.embeds,
+          components: updated.components,
+        });
+      });
+
+      collector.on("end", async () => {
+        await interaction.editReply({ components: [] }).catch(() => null);
+      });
+
+      return;
+    }
+
+    // All other buttons require being in same voice channel
     const memberChannel = interaction.member?.voice?.channel;
 
     if (!memberChannel || memberChannel.id !== player.voiceChannelId) {

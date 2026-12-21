@@ -104,7 +104,7 @@ module.exports = {
   description: "shows the current queue with pagination",
   usage: "{cmdName} [page]",
   cooldown: 5,
-
+  buildQueuePage,
   async execute(client, message, args) {
     const player = client.lavalink.getPlayer(message.guild.id);
 
