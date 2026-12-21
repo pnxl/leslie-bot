@@ -1,3 +1,4 @@
+const { sendOrUpdateNowPlaying } = require("../../helpers/nowPlayingEmbed");
 const print = require("../../helpers/print");
 
 module.exports = {
