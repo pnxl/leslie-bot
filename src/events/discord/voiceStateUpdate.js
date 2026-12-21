@@ -1,8 +1,10 @@
 const { Events } = require("discord.js");
 const print = require("../../helpers/print");
 const { clearInactivityTimer } = require("../../helpers/inactivityTimer");
+const config = require("../../../config.json");
 
-const EMPTY_CHANNEL_GRACEPERIOD_MS = 1 * 60 * 1000; // 1 minute
+const EMPTY_CHANNEL_GRACEPERIOD =
+  config.emptyChannelGracePeriodInMinutes * 60 * 1000; // 1 minute
 
 function clearEmptyChannelTimer(player) {
   if (player?.emptyChannelTimeout) {
@@ -77,7 +79,7 @@ module.exports = {
         }
 
         print.debug(
-          `Voice channel empty in guild ${guild.id}; auto-paused and started 60s grace period.`,
+          `Voice channel empty in guild ${guild.id}; auto-paused and started ${config.emptyChannelGracePeriodInMinutes}m grace period.`,
         );
 
         player.emptyChannelTimeout = setTimeout(async () => {
@@ -106,7 +108,7 @@ module.exports = {
           }
 
           await activePlayer.destroy();
-        }, EMPTY_CHANNEL_GRACEPERIOD_MS);
+        }, EMPTY_CHANNEL_GRACEPERIOD);
       }
     }
   },

@@ -1,6 +1,8 @@
 const print = require("./print");
+const config = require("../../config.json");
 
-const FIFTEEN_MINUTES = 15 * 60 * 1000;
+const INACTIVITY_GRACEPERIOD =
+  config.inactivityGracePeriodInMinutes * 60 * 1000;
 
 function clearInactivityTimer(player) {
   if (player?.inactivityTimeout) {
@@ -22,20 +24,20 @@ function startInactivityTimer(player, client, reasonText) {
     if (!activePlayer) return;
 
     print.debug(
-      `Disconnecting from guild ${player.guildId} due to 15m of inactivity.`,
+      `Disconnecting from guild ${player.guildId} due to ${config.inactivityGracePeriodInMinutes}m of inactivity.`,
     );
 
     const channel = client.channels.cache.get(activePlayer.textChannelId);
     if (channel) {
       await channel
         .send(
-          `i left the voice channel because ${reasonText} for 15 minutes. add more songs with \`${client.config.prefix}play\` to keep me around!`,
+          `i left the voice channel because ${reasonText} for ${config.inactivityGracePeriodInMinutes} minutes. add more songs with \`${client.config.prefix}play\` to keep me around!`,
         )
         .catch(() => null);
     }
 
     await activePlayer.destroy();
-  }, FIFTEEN_MINUTES);
+  }, INACTIVITY_GRACEPERIOD);
 }
 
 module.exports = { clearInactivityTimer, startInactivityTimer };

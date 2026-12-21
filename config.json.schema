@@ -1,8 +1,10 @@
 {
-  "name": "",
+  "name": "leslie",
   "verbose": true,
   "logChannelId": "",
-  "prefix": "",
+  "prefix": "$",
   "ownerId": "",
   "repository": ""
+  "inactivityGracePeriodInMinutes": 15
+  "emptyChannelGracePeriodInMinutes": 1
 }
