@@ -17,7 +17,7 @@ module.exports = {
 
     if (!player || !player.playing) {
       print.debug(
-        `User ${message.author.tag} tried to pause playback in guild ${message.guild.name}, but there was nothing playing.`,
+        `User ${message.author.tag} tried to resume playback in guild ${message.guild.name}, but there was nothing playing.`,
       );
       return message.reply("there is nothing playing at the moment!");
     }
@@ -26,7 +26,7 @@ module.exports = {
 
     if (!voiceChannel || voiceChannel.id !== player.voiceChannelId) {
       print.debug(
-        `User ${message.author.tag} tried to pause playback in guild ${message.guild.name}, but they were not in the same voice channel.`,
+        `User ${message.author.tag} tried to resume playback in guild ${message.guild.name}, but they were not in the same voice channel.`,
       );
       return message.reply(
         "you must be in the same voice channel as me to control playback!",
