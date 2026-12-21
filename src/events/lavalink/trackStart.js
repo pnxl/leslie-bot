@@ -1,13 +1,26 @@
+const { buildNowPlayingMessage } = require("../../helpers/nowPlayingEmbed");
 const print = require("../../helpers/print");
 
 module.exports = {
   name: "trackStart",
   isNodeEvent: false,
-  execute(player, track, payload, client) {
+  async execute(player, track, payload, client) {
     const channel = client.channels.cache.get(player.textChannelId);
-    if (channel) {
-      channel.send(`now playing: **${track.info.title}**`);
-      print.debug(`Now playing ${track.info.title} in guild ${player.guildId}`);
+    if (!channel) return;
+
+    // Remove buttons from the previous track's Now Playing message
+    if (player.nowPlayingMessage) {
+      await player.nowPlayingMessage.edit({ components: [] }).catch(() => null);
     }
+
+    const messagePayload = await buildNowPlayingMessage(player, track, 0);
+    const sentMessage = await channel.send(messagePayload);
+
+    // Store reference so play.js and queueEnd can update it later
+    player.nowPlayingMessage = sentMessage;
+
+    print.debug(
+      `Now playing ${track.info.title} by ${track.info.author} in guild ${player.guildId}`,
+    );
   },
 };
