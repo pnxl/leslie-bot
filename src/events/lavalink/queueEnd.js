@@ -1,6 +1,7 @@
 const print = require("../../helpers/print");
-const { startInactivityTimer } = require("../../helpers/inactivityTimer");
 const config = require("../../../config.json");
+const { startInactivityTimer } = require("../../helpers/inactivityTimer");
+const { setVoiceStatus } = require("../../helpers/voiceStatus");
 
 module.exports = {
   name: "queueEnd",
@@ -71,6 +72,8 @@ module.exports = {
     }
 
     print.debug(`Queue ended in guild ${player.guildId}`);
+
+    await setVoiceStatus(client, player.voiceChannelId, "");
 
     startInactivityTimer(player, client, "the queue was empty");
 

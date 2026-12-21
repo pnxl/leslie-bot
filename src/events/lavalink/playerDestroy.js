@@ -1,12 +1,13 @@
 const print = require("../../helpers/print");
 const { clearInactivityTimer } = require("../../helpers/inactivityTimer");
-const { sendOrUpdateNowPlaying } = require("../../helpers/nowPlayingEmbed");
+const { setVoiceStatus } = require("../../helpers/voiceStatus");
 
 module.exports = {
   name: "playerDestroy",
   isNodeEvent: false,
   async execute(player, reason, client) {
     clearInactivityTimer(player);
+    setVoiceStatus(client, player.voiceChannelId, "");
 
     if (player.emptyChannelTimeout) {
       clearTimeout(player.emptyChannelTimeout);

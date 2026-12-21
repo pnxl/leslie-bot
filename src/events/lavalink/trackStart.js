@@ -1,6 +1,7 @@
-const { sendOrUpdateNowPlaying } = require("../../helpers/nowPlayingEmbed");
 const print = require("../../helpers/print");
+const { sendOrUpdateNowPlaying } = require("../../helpers/nowPlayingEmbed");
 const { clearInactivityTimer } = require("../../helpers/inactivityTimer");
+const { setVoiceStatus } = require("../../helpers/voiceStatus");
 
 module.exports = {
   name: "trackStart",
@@ -15,6 +16,12 @@ module.exports = {
     if (track?.info?.identifier) {
       player.playedIdentifiers.add(track.info.identifier);
     }
+
+    await setVoiceStatus(
+      client,
+      player.voiceChannelId,
+      `<:leslie_listening:1584617672841367712> ${track.info.title} – ${track.info.author}`,
+    );
 
     await sendOrUpdateNowPlaying(player, client, track, 0);
 
