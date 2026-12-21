@@ -24,7 +24,7 @@ module.exports = {
         fullErrorText.includes("requires login"))
     ) {
       try {
-        const searchQuery = `${title} ${author}`.trim();
+        const searchQuery = `${title} ${artist}`.trim();
         const fallbackRes = await player.search(
           { query: searchQuery, source: "scsearch" },
           track.requester,
