@@ -10,6 +10,8 @@ module.exports = {
 
     await sendOrUpdateNowPlaying(player, client, track, 0);
 
-    print.debug(`Now playing ${track.info.title} in guild ${player.guildId}`);
+    print.debug(
+      `Now playing ${track.info.title} by ${track.info.author} in guild ${player.guildId}`,
+    );
   },
 };
