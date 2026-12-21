@@ -44,10 +44,6 @@ client.lavalink = new LavalinkManager({
 
 client.on("raw", (packet) => client.lavalink.sendRawData(packet));
 
-client.on("error", (err) => {
-  print.error("Discord Client Error:", err);
-});
-
 client.cooldowns = new Collection();
 
 require("./miscellaneous/loader/command")(client);
