@@ -1,6 +1,7 @@
 {
   "name": "",
   "verbose": true,
+  "logChannelId": "",
   "prefix": "",
   "ownerId": "",
   "repository": ""

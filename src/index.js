@@ -22,16 +22,15 @@ const client = new Client({
     GatewayIntentBits.GuildMembers,
   ],
 });
-client.slashCmds = new Collection();
-client.legacyCmds = new Collection();
+client.commands = new Collection();
+
+require("./miscellaneous/print").setClient(client);
 
 // Create a new collection to store cooldowns for commands
-client.slashCooldowns = new Collection();
-client.legacyCooldowns = new Collection();
+client.cooldowns = new Collection();
 
 // Call the command and event loader
-require("./miscellaneous/loader/slashCmd")(client);
-require("./miscellaneous/loader/legacyCmd")(client);
+require("./miscellaneous/loader/command")(client);
 require("./miscellaneous/loader/event")(client);
 
 // Finally, login to the Discord API

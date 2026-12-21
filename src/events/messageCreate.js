@@ -1,5 +1,5 @@
 /*
- * Listen for any legacy commands (with prefix defined in config) and execute command.
+ * Listen for any commands (with prefix defined in config) and execute command.
  *
  * Copyright (c) Jason Fang 2025
  * Code is licensed under MIT
@@ -29,10 +29,8 @@ module.exports = {
     const cmdName = args[0].toLowerCase();
 
     const cmd =
-      message.client.legacyCmds.get(cmdName) ||
-      message.client.legacyCmds.find(
-        (c) => c.alias && c.alias.includes(cmdName)
-      );
+      message.client.commands.get(cmdName) ||
+      message.client.commands.find((c) => c.alias && c.alias.includes(cmdName));
 
     if (!cmd) return;
 
@@ -41,10 +39,10 @@ module.exports = {
       if (!authorPerms || !authorPerms.has(cmd.permissions)) {
         print.debug(
           message.author.username +
-            ` <${message.author.id}> attempted to run ${config.prefix}${cmd.name} but did not have the necessary permissions.`
+            ` <${message.author.id}> attempted to run ${config.prefix}${cmd.name} but did not have the necessary permissions.`,
         );
         return message.reply(
-          "You don't have the permission to run this command!"
+          "you don't have the permission to run this command!",
         );
       }
     }
@@ -52,23 +50,23 @@ module.exports = {
     if (cmd.args && !args.length) {
       print.debug(
         message.author.username +
-          ` <${message.author.id}> attempted to run ${config.prefix}${cmd.name} but did not enter any arguments.`
+          ` <${message.author.id}> attempted to run ${config.prefix}${cmd.name} but did not enter any arguments.`,
       );
 
-      return message.reply(`You didn't provide any arguments!`);
+      return message.reply(`you didn't provide any arguments!`);
     }
 
-    const { legacyCooldowns } = message.client;
+    const { cooldowns } = message.client;
 
-    if (!legacyCooldowns.has(cmd.name)) {
-      legacyCooldowns.set(cmd.name, new Collection());
+    if (!cooldowns.has(cmd.name)) {
+      cooldowns.set(cmd.name, new Collection());
     }
 
     // Get current time
     const now = Date.now();
 
     // Get cooldown
-    const timestamps = legacyCooldowns.get(cmd.name);
+    const timestamps = cooldowns.get(cmd.name);
     const cooldown = cmd.cooldown * 1000;
 
     // If user has a cooldown
@@ -79,10 +77,10 @@ module.exports = {
         const expiredTimestamp = Math.round(expirationTime / 1000);
         print.debug(
           message.author.username +
-            ` <${message.author.id}> attempted to run ${config.prefix}${cmd.name} but was on a ${cmd.cooldown} second cooldown.`
+            ` <${message.author.id}> attempted to run ${config.prefix}${cmd.name} but was on a ${cmd.cooldown} second cooldown.`,
         );
         return message.reply(
-          `You're sending commands too fast! You can try again <t:${expiredTimestamp}:R>.`
+          `you're sending commands too fast! you can try again <t:${expiredTimestamp}:R>.`,
         );
       }
     }
@@ -95,17 +93,17 @@ module.exports = {
       await cmd.execute(client, message, args);
       print.debug(
         message.author.username +
-          ` <${message.author.id}> ran ${config.prefix}${cmd.name}.`
+          ` <${message.author.id}> ran ${config.prefix}${cmd.name}.`,
       );
     } catch (err) {
       // If the execution fails, log to console and return an error message
       print.error(
         message.author.username +
-          ` <${message.author.id}> attempted to run ${config.prefix}${cmd.name} encountered an error.\n` +
-          err
+          ` <${message.author.id}> attempted to run ${config.prefix}${cmd.name} but encountered an error.\n` +
+          err,
       );
       message.reply(
-        "Sorry! I've encountered an error processing your command, something inside me must've went wrong. Please try again later!"
+        "sorry! i've encountered an error processing your command :(",
       );
       return;
     }
