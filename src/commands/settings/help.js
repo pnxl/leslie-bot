@@ -1,24 +1,12 @@
-/*
- * Dynamic help command that grabs from commands collection and puts them in a nice embed for user.
- *
- * Copyright (c) Jason Fang 2025
- * Code is licensed under MIT
- */
-
-// Import the required modules
 const { EmbedBuilder } = require("discord.js");
 const config = require("../../../config.json");
 
-// Export the command data for loader
 module.exports = {
-  // Define data for loader
   name: "help",
   alias: [],
   description: "shows all commands or info about a specific command",
   usage: "{cmdName} [command]",
   cooldown: 0,
-
-  // Execute the command asynchronously
   async execute(client, message, args) {
     if (args.length > 1) {
       const embed = new EmbedBuilder().setColor(0xb880fc);
@@ -54,7 +42,6 @@ module.exports = {
         { name: "cooldown", value: `${cmd.cooldown || 0} seconds` },
       );
 
-      // Reply with eval result
       message.reply({
         embeds: [embed],
       });
@@ -80,7 +67,6 @@ module.exports = {
         }
       }
 
-      // Reply with eval result
       message.reply({
         embeds: [embed],
       });

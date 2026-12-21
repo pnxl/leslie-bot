@@ -1,32 +1,14 @@
-/*
- * Shows you the current statistics of the server it's hosted on.
- *
- * Copyright (c) Jason Fang 2025
- * Code is licensed under MIT
- */
-
-// Import the required modules
 const { EmbedBuilder } = require("discord.js");
 const si = require("systeminformation");
 const package = require("../../../package.json");
 
-// Export the command data for loader
 module.exports = {
-  /*
-   * Command      : stats
-   * Aliases      : statistics, hostinfo
-   * Usage        : stats
-   * Cooldown     : 0
-   */
-
-  // Define data for loader
   name: "stats",
   alias: ["statistics", "hostinfo"],
   description: "Shows you the current statistics of my home.",
   usage: "{cmdName}",
   cooldown: 0,
 
-  // Execute the command asynchronously
   async execute(client, message, args) {
     await message.channel.sendTyping();
 
@@ -156,7 +138,6 @@ module.exports = {
       .setTimestamp()
       .setFooter({ text: "Requested by " + message.author.tag });
 
-    // Reply with statistics result
     message.reply({
       embeds: [embed],
     });

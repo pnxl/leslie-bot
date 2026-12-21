@@ -5,7 +5,6 @@
  * Code is licensed under MIT
  */
 
-// Export the command data for loader
 module.exports = {
   /*
    * Command      : ping
@@ -14,14 +13,11 @@ module.exports = {
    * Cooldown     : 0
    */
 
-  // Define data for loader
   name: "ping",
   alias: ["pong"],
   description: "Pong!",
   usage: "{cmdName}",
   cooldown: 0,
-
-  // Execute the command asynchronously
   async execute(client, message, args) {
     // Reply to the user with "Pong!"
     await message.reply("Pong!");

@@ -1,27 +1,10 @@
-/*
- * Listen for any commands (with prefix defined in config) and execute command.
- *
- * Copyright (c) Jason Fang 2025
- * Code is licensed under MIT
- */
-
-// Import the required modules
 const { Events, Collection } = require("discord.js");
 const config = require("../../../config.json");
 const print = require("../../helpers/print");
 
-// Export the command data for loader
 module.exports = {
-  /*
-   * Event        : MessageCreate
-   * Usage        : On
-   */
-
-  // Define data for loader
   name: Events.MessageCreate,
   once: false,
-
-  // Execute the event asynchronously
   async execute(message, client) {
     if (!message.content.startsWith(config.prefix)) return;
 

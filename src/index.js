@@ -1,20 +1,9 @@
-/*
- * The main bot file, it handles events and logins to the
- * Discord API
- *
- * Copyright (c) Jason Fang 2025
- * Code is licensed under MIT
- */
-
-// Import the required modules and load from .env file
 const { Client, GatewayIntentBits, Collection } = require("discord.js");
 const { LavalinkManager } = require("lavalink-client");
 require("dotenv").config();
 
-// Clear the console when started
 console.clear();
 
-// Create a new client and a collection for the commands
 const client = new Client({
   intents: [
     GatewayIntentBits.Guilds,
@@ -54,13 +43,10 @@ client.lavalink = new LavalinkManager({
 
 client.on("raw", (packet) => client.lavalink.sendRawData(packet));
 
-// Create a new collection to store cooldowns for commands
 client.cooldowns = new Collection();
 
-// Call the command and event loader
 require("./miscellaneous/loader/command")(client);
 require("./miscellaneous/loader/discordEvent")(client);
 require("./miscellaneous/loader/lavalinkEvent")(client);
 
-// Finally, login to the Discord API
 client.login(process.env.BOT_TOKEN);

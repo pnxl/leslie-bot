@@ -1,12 +1,3 @@
-/*
- * This file loads the commands inside the /commands
- * folder, and then pushes it to the commands collection
- *
- * Copyright (c) Jason Fang 2025
- * Code is licensed under MIT
- */
-
-// Import the required modules
 const { readdirSync } = require("node:fs");
 const print = require("../../helpers/print");
 

@@ -1,34 +1,16 @@
-/*
- * Pulls the latest commit from git.
- *
- * Copyright (c) Jason Fang 2025
- * Code is licensed under MIT
- */
-
-// Import the required modules
 const si = require("systeminformation");
 const { execSync } = require("child_process");
 const { ActionRowBuilder, ButtonStyle, ButtonBuilder } = require("discord.js");
 const print = require("../../helpers/print");
 const config = require("../../../config.json");
 
-// Export the command data for loader
 module.exports = {
-  /*
-   * Command      : update
-   * Aliases      : pull
-   * Usage        : update
-   * Cooldown     : 0
-   */
-
-  // Define data for loader
   name: "update",
   alias: ["pull"],
   description: "Pulls the latest commit from git.",
   usage: "{cmdName}",
   cooldown: 0,
 
-  // Execute the command asynchronously
   async execute(client, message, args) {
     await message.channel.sendTyping();
 
@@ -71,7 +53,6 @@ module.exports = {
 
     const commitRemote = execSync("git ls-remote").slice(0, 7).toString();
 
-    // If it's the same, reply
     if (commitLocal == commitRemote) {
       return response
         .edit(
@@ -82,7 +63,6 @@ module.exports = {
 
     response.delete();
 
-    // Define buttons for confirmation
     const confirm = new ButtonBuilder()
       .setCustomId("confirm")
       .setLabel("Yes, update now.")
@@ -100,7 +80,6 @@ module.exports = {
 
     const row = new ActionRowBuilder().addComponents(link, cancel, confirm);
 
-    // Ask for confirmation to update
     const confirmation = await message.channel.send({
       content: `There's a new update available! I am currently running on commit \`${commitLocal}\`\, but the newest commit is \`${commitRemote}\`. Would you like to update?`,
       components: [row],
