@@ -81,7 +81,7 @@ function buildPlayerControls(player) {
   if (hasNextTrack) {
     buttons.push(skipBtn);
   }
-  buttons.push(stopBtn, loopBtn, radioBtn);
+  buttons.push(stopBtn, loopBtn, radioBtn, queueBtn);
 
   return new ActionRowBuilder().addComponents(buttons);
 }
