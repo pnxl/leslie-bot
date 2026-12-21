@@ -2,6 +2,7 @@ const { Events } = require("discord.js");
 const print = require("../../helpers/print");
 const { clearInactivityTimer } = require("../../helpers/inactivityTimer");
 const config = require("../../../config.json");
+const { updateBotPresence } = require("../../helpers/presenceManager");
 const { sendOrUpdateNowPlaying } = require("../../helpers/nowPlayingEmbed");
 
 const EMPTY_CHANNEL_GRACEPERIOD =
