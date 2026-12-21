@@ -39,6 +39,19 @@ module.exports = {
       return message.reply(`you didn't provide any arguments!`);
     }
 
+    if (
+      command.category === "playback" ||
+      command.category === "queue" ||
+      command.category === "fun"
+    ) {
+      if (!client.lavalink?.useable) {
+        print.debug(
+          `Ignored ${command.name} from ${message.author.tag} — Lavalink is offline.`,
+        );
+        return;
+      }
+    }
+
     const { cooldowns } = message.client;
 
     if (!cooldowns.has(cmd.name)) {
