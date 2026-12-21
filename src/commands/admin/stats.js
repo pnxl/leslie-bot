@@ -8,7 +8,7 @@
 // Import the required modules
 const { EmbedBuilder } = require("discord.js");
 const si = require("systeminformation");
-const package = require("../../../../package.json");
+const package = require("../../../package.json");
 
 // Export the command data for loader
 module.exports = {
@@ -118,7 +118,7 @@ module.exports = {
         {
           name: `Memory`,
           value: `${Math.round(mem.total / 1000000000)} GB total | ${Math.round(
-            (mem.total - mem.available) / 1000000000
+            (mem.total - mem.available) / 1000000000,
           )} GB used / ${Math.round(mem.available / 1000000000)} GB free)`,
         },
         {
@@ -129,17 +129,17 @@ module.exports = {
         {
           name: `CPU Usage (${Math.round(cur.currentLoad)}%)`,
           value: `\`\`\`${progress(
-            cur.currentLoad
+            cur.currentLoad,
           )}\n0%                                              100%\`\`\``,
         },
         {
           name: `Memory Usage (${Math.round(
-            (mem.total - mem.available) / 1000000000
+            (mem.total - mem.available) / 1000000000,
           )} GB used)`,
           value: `\`\`\`${progress(
-            ((mem.total - mem.available) / mem.total) * 100
+            ((mem.total - mem.available) / mem.total) * 100,
           )}\n0 B                                            ${Math.round(
-            mem.total / 1000000000
+            mem.total / 1000000000,
           )} GB\`\`\``,
         },
         {
@@ -151,7 +151,7 @@ module.exports = {
           name: `# of Processes`,
           value: `${prc.all}`,
           inline: true,
-        }
+        },
       )
       .setTimestamp()
       .setFooter({ text: "Requested by " + message.author.tag });
