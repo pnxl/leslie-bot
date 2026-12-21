@@ -66,6 +66,11 @@ function buildPlayerControls(player) {
       repeatMode !== "off" ? ButtonStyle.Primary : ButtonStyle.Secondary,
     );
 
+  const lyricsBtn = new ButtonBuilder()
+    .setCustomId("music_lyrics")
+    .setEmoji("1584641779838226523")
+    .setStyle(ButtonStyle.Secondary);
+
   const radioBtn = new ButtonBuilder()
     .setCustomId("music_radio")
     .setEmoji(isAutoplay ? "1584612353578770524" : "1584612356510716045")
@@ -76,15 +81,16 @@ function buildPlayerControls(player) {
     .setEmoji("1584613909753495612")
     .setStyle(ButtonStyle.Secondary);
 
-  // Row 1: Core playback controls (max 3 buttons)
+  // buttons are split into two rows to avoid Discord's 5-button-per-row limit
+  // core playback controls
   const playbackButtons = [pauseResumeBtn];
   if (hasNextTrack) {
     playbackButtons.push(skipBtn);
   }
-  playbackButtons.push(stopBtn);
+  playbackButtons.push(stopBtn, loopBtn);
 
-  // Row 2: Loop, Radio, Queue (3 buttons)
-  const modeButtons = [loopBtn, radioBtn, queueBtn];
+  // radio, queue, and other optional buttons
+  const modeButtons = [lyricsBtn, radioBtn, queueBtn];
 
   return [
     new ActionRowBuilder().addComponents(playbackButtons),

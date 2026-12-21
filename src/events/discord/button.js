@@ -8,6 +8,11 @@ const {
   startInactivityTimer,
   clearInactivityTimer,
 } = require("../../helpers/inactivityTimer");
+const {
+  cleanTrackTitle,
+  paginateLyrics,
+  fetchLyricsFromLrclib,
+} = require("../../commands/fun/lyrics");
 
 /**
  * Safely calls interaction.update() without crashing on deleted messages (10008)
@@ -48,6 +53,121 @@ module.exports = {
           ephemeral: true,
         })
         .catch(() => null);
+    }
+
+    // Allow anyone to view the lyrics ephemerally without needing to be in VC
+    if (interaction.customId === "music_lyrics") {
+      const currentTrack = player.queue.current;
+      await interaction.deferReply({ ephemeral: true }).catch(() => null);
+
+      const cleanedTitle = cleanTrackTitle(
+        currentTrack.info.title,
+        currentTrack.info.author,
+      );
+      const cleanedAuthor = currentTrack.info.author
+        .replace(/\s*-\s*Topic$/i, "")
+        .trim();
+
+      try {
+        const match = await fetchLyricsFromLrclib({
+          title: cleanedTitle,
+          author: cleanedAuthor,
+          durationMs: currentTrack.info.duration,
+          rawQuery: `${cleanedTitle} ${cleanedAuthor}`,
+        });
+
+        if (!match) {
+          return interaction.editReply(
+            `i couldn't find any lyrics for **${cleanedTitle}** by **${cleanedAuthor}**!`,
+          );
+        }
+
+        const displayTitle = cleanTrackTitle(match.trackName, match.artistName);
+
+        if (match.instrumental) {
+          const instEmbed = new EmbedBuilder()
+            .setAuthor({ name: "lyrics viewer" })
+            .setTitle(`${displayTitle} – ${match.artistName}`)
+            .setDescription("*this track is an instrumental*")
+            .setColor(currentTrack._embedColor || 0xfcfc80);
+
+          return interaction.editReply({ embeds: [instEmbed] });
+        }
+
+        const plainText = match.plainLyrics;
+        if (!plainText) {
+          return interaction.editReply(
+            `i couldn't find any plain lyrics for **${displayTitle}** by **${match.artistName}** :(`,
+          );
+        }
+
+        const pages = paginateLyrics(plainText, 1800);
+        let currentPage = 0;
+
+        const buildEmbed = (pageIdx) =>
+          new EmbedBuilder()
+            .setAuthor({ name: "lyrics viewer" })
+            .setTitle(`${displayTitle} – ${match.artistName}`)
+            .setDescription(pages[pageIdx])
+            .setColor(currentTrack._embedColor || 0xfcfc80)
+            .setThumbnail(currentTrack.info.artworkUrl || null)
+            .setFooter({
+              text:
+                pages.length > 1
+                  ? `page ${pageIdx + 1}/${pages.length}  •  source: lrclib`
+                  : "source: lrclib",
+            });
+
+        const buildRow = (pageIdx) =>
+          new ActionRowBuilder().addComponents(
+            new ButtonBuilder()
+              .setCustomId("np_lyrics_prev")
+              .setEmoji("1584593992396578973")
+              .setStyle(ButtonStyle.Secondary)
+              .setDisabled(pageIdx === 0),
+            new ButtonBuilder()
+              .setCustomId("np_lyrics_next")
+              .setEmoji("1584593989640781824")
+              .setStyle(ButtonStyle.Secondary)
+              .setDisabled(pageIdx >= pages.length - 1),
+          );
+
+        const replyMsg = await interaction.editReply({
+          embeds: [buildEmbed(currentPage)],
+          components: pages.length > 1 ? [buildRow(currentPage)] : [],
+        });
+
+        if (pages.length <= 1) return;
+
+        const collector = replyMsg.createMessageComponentCollector({
+          componentType: ComponentType.Button,
+          time: 120_000,
+        });
+
+        collector.on("collect", async (btnInt) => {
+          if (btnInt.customId === "np_lyrics_prev") {
+            currentPage = Math.max(0, currentPage - 1);
+          } else if (btnInt.customId === "np_lyrics_next") {
+            currentPage = Math.min(pages.length - 1, currentPage + 1);
+          }
+
+          await safeUpdate(btnInt, {
+            embeds: [buildEmbed(currentPage)],
+            components: [buildRow(currentPage)],
+          });
+        });
+
+        collector.on("end", async () => {
+          await interaction.editReply({ components: [] }).catch(() => null);
+        });
+      } catch (err) {
+        print.error(`Error handling music_lyrics button: ${err.stack || err}`);
+        return interaction
+          .editReply("something went wrong while fetching lyrics!")
+          .catch(() => null);
+      }
+
+      return;
     }
 
     // Allow anyone to view the queue ephemerally without needing to be in VC
