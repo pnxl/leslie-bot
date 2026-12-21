@@ -69,8 +69,6 @@ module.exports = {
 
     const res = await player.search(searchQuery, message.author);
 
-    print.warn(JSON.stringify(res));
-
     // 1. Handle Lavalink load errors (rate limits, private playlists, unavailable tracks)
     if (res.loadType === "error") {
       const cause = res.exception?.cause || "";
