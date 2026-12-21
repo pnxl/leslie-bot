@@ -6,8 +6,6 @@ const {
   ComponentType,
 } = require("discord.js");
 
-const print = require("../../helpers/print");
-
 const TRACKS_PER_PAGE = 10;
 
 function formatTime(ms) {

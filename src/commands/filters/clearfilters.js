@@ -1,3 +1,5 @@
+const print = require("../../helpers/print");
+
 module.exports = {
   name: "clearfilters",
   alias: ["cf", "resetfilters", "nofilter"],

@@ -1,3 +1,5 @@
+const print = require("../../helpers/print");
+
 const LEVELS = {
   off: 0,
   low: 0.15,
