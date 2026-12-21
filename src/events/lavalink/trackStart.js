@@ -2,6 +2,7 @@ const print = require("../../helpers/print");
 const { sendOrUpdateNowPlaying } = require("../../helpers/nowPlayingEmbed");
 const { clearInactivityTimer } = require("../../helpers/inactivityTimer");
 const { setVoiceStatus } = require("../../helpers/voiceStatus");
+const { updateBotPresence } = require("../../helpers/presenceManager");
 
 module.exports = {
   name: "trackStart",
@@ -24,6 +25,8 @@ module.exports = {
     );
 
     await sendOrUpdateNowPlaying(player, client, track, 0);
+
+    updateBotPresence(client);
 
     print.debug(
       `Now playing ${track.info.title} by ${track.info.author} from ${track.info.sourceName} in guild ${player.guildId}`,

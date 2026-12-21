@@ -3,6 +3,7 @@ const {
   startInactivityTimer,
   clearInactivityTimer,
 } = require("../../helpers/inactivityTimer");
+const { updateBotPresence } = require("../../helpers/presenceManager");
 const print = require("../../helpers/print");
 
 module.exports = {
@@ -35,6 +36,7 @@ module.exports = {
 
     if (player.paused) {
       await player.resume();
+      updateBotPresence(client);
       clearInactivityTimer(player);
 
       if (player.nowPlayingMessage && player.queue.current) {
@@ -49,6 +51,7 @@ module.exports = {
       );
     } else {
       await player.pause();
+      updateBotPresence(client);
       startInactivityTimer(player, client, "playback was paused");
 
       if (player.nowPlayingMessage && player.queue.current) {

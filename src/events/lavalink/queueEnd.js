@@ -2,6 +2,7 @@ const print = require("../../helpers/print");
 const config = require("../../../config.json");
 const { startInactivityTimer } = require("../../helpers/inactivityTimer");
 const { setVoiceStatus } = require("../../helpers/voiceStatus");
+const { updateBotPresence } = require("../../helpers/presenceManager");
 
 module.exports = {
   name: "queueEnd",
@@ -83,5 +84,7 @@ module.exports = {
         .send(`queue finished! add more songs with \`${config.prefix}play\`.`)
         .catch(() => null);
     }
+
+    updateBotPresence(client);
   },
 };

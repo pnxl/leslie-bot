@@ -47,6 +47,7 @@ module.exports = {
         if (player.autoPausedEmpty && player.paused) {
           player.autoPausedEmpty = false;
           await player.resume();
+          updateBotPresence(client);
           await refreshNowPlaying(player);
         }
 
@@ -70,6 +71,7 @@ module.exports = {
         // Only auto-pause if a track is actively playing (not already manually paused)
         if (player.playing && !player.paused) {
           await player.pause();
+          updateBotPresence(client);
           player.autoPausedEmpty = true;
           await refreshNowPlaying(player);
         }
@@ -103,6 +105,7 @@ module.exports = {
               .catch(() => null);
           }
 
+          updateBotPresence(client);
           await activePlayer.destroy();
         }, EMPTY_CHANNEL_GRACEPERIOD);
       }

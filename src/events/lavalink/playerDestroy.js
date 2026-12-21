@@ -1,6 +1,7 @@
 const print = require("../../helpers/print");
 const { clearInactivityTimer } = require("../../helpers/inactivityTimer");
 const { setVoiceStatus } = require("../../helpers/voiceStatus");
+const { updateBotPresence } = require("../../helpers/presenceManager");
 
 module.exports = {
   name: "playerDestroy",
@@ -18,6 +19,8 @@ module.exports = {
       await player.nowPlayingMessage.edit({ components: [] }).catch(() => null);
       player.nowPlayingMessage = null;
     }
+
+    updateBotPresence(client);
 
     print.debug(
       `Player destroyed in guild ${player.guildId} (reason: ${reason})`,

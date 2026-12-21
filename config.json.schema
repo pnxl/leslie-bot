@@ -7,4 +7,6 @@
   "repository": ""
   "inactivityGracePeriodInMinutes": 15
   "emptyChannelGracePeriodInMinutes": 1
+  "idleStatuses": "set in src/helpers/presenceManager.js",
+  "idleStatusRotationSpeedInMinutes": 5
 }

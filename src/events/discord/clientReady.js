@@ -1,4 +1,5 @@
 const { Events } = require("discord.js");
+const { updateBotPresence } = require("../../helpers/presenceManager");
 const gradient = require("gradient-string");
 const chalk = require("chalk");
 
@@ -17,5 +18,6 @@ module.exports = {
       id: client.user.id,
       username: client.user.username,
     });
+    updateBotPresence(client);
   },
 };
