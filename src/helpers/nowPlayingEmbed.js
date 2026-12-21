@@ -76,14 +76,50 @@ function buildPlayerControls(player) {
     .setEmoji("1584613909753495612")
     .setStyle(ButtonStyle.Secondary);
 
-  const buttons = [pauseResumeBtn];
-
+  // Row 1: Core playback controls (max 3 buttons)
+  const playbackButtons = [pauseResumeBtn];
   if (hasNextTrack) {
-    buttons.push(skipBtn);
+    playbackButtons.push(skipBtn);
   }
-  buttons.push(stopBtn, loopBtn, radioBtn, queueBtn);
+  playbackButtons.push(stopBtn);
 
-  return new ActionRowBuilder().addComponents(buttons);
+  // Row 2: Loop, Radio, Queue (3 buttons)
+  const modeButtons = [loopBtn, radioBtn, queueBtn];
+
+  return [
+    new ActionRowBuilder().addComponents(playbackButtons),
+    new ActionRowBuilder().addComponents(modeButtons),
+  ];
+}
+
+async function getSafeAverageColor(url, timeoutMs = 1500) {
+  if (!url) return 0xfcfc80;
+
+  // Normalize YouTube .webp thumbnail URLs to .jpg so sharp/fast-average-color supports them
+  const cleanUrl = url.replace(
+    /\/vi_webp\/([^/]+)\/[^/]+\.webp.*/,
+    "/vi/$1/hqdefault.jpg",
+  );
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+  try {
+    const res = await fetch(cleanUrl, { signal: controller.signal });
+    if (!res.ok) return 0xfcfc80;
+
+    const contentType = res.headers.get("content-type") || "";
+    if (!contentType.startsWith("image/")) return 0xfcfc80;
+
+    const buffer = Buffer.from(await res.arrayBuffer());
+    const colour = await getAverageColor(buffer);
+    return colour.hex;
+  } catch (err) {
+    print.debug(`Skipped thumbnail color extraction: ${err.message}`);
+    return 0xfcfc80;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 async function buildNowPlayingMessage(player, track, currentPosition = 0) {
@@ -98,22 +134,11 @@ async function buildNowPlayingMessage(player, track, currentPosition = 0) {
     .setAuthor({ name: "now playing..." })
     .setTitle(`${title} – ${author}`)
     .setDescription(progressText)
+    .setColor(track._embedColor || 0xfcfc80)
     .setTimestamp();
 
   if (uri) embed.setURL(uri);
-
-  if (artworkUrl) {
-    embed.setThumbnail(artworkUrl);
-    try {
-      const colour = await getAverageColor(artworkUrl);
-      embed.setColor(colour.hex);
-    } catch (error) {
-      print.error(error);
-      embed.setColor(0xfcfc80);
-    }
-  } else {
-    embed.setColor(0xfcfc80);
-  }
+  if (artworkUrl) embed.setThumbnail(artworkUrl);
 
   if (requester) {
     embed.setFooter({
@@ -125,9 +150,9 @@ async function buildNowPlayingMessage(player, track, currentPosition = 0) {
     });
   }
 
-  const row = buildPlayerControls(player);
+  const rows = buildPlayerControls(player);
 
-  return { embeds: [embed], components: [row] };
+  return { embeds: [embed], components: rows };
 }
 
 async function sendOrUpdateNowPlaying(
@@ -138,34 +163,87 @@ async function sendOrUpdateNowPlaying(
 ) {
   if (!player || !track) return null;
 
-  const channel = client.channels.cache.get(player.textChannelId);
-  if (!channel) return null;
+  let channel = client.channels.cache.get(player.textChannelId);
+  if (!channel && player.textChannelId) {
+    channel = await client.channels.fetch(player.textChannelId).catch((err) => {
+      print.error(
+        `Failed to fetch text channel ${player.textChannelId} in guild ${player.guildId}:`,
+        err,
+      );
+      return null;
+    });
+  }
+
+  if (!channel) {
+    print.debug(
+      `Text channel ${player.textChannelId} not found in guild ${player.guildId}`,
+    );
+    return null;
+  }
 
   const messagePayload = await buildNowPlayingMessage(player, track, position);
   const existingMsg = player.nowPlayingMessage;
 
-  // 1. If an embed exists and is still the latest message in the channel, edit it in place
+  // 1. Edit in place if it is still the latest message in the channel
   if (existingMsg && channel.lastMessageId === existingMsg.id) {
     try {
       const edited = await existingMsg.edit(messagePayload);
       player.nowPlayingMessage = edited;
       print.debug(`Updated now playing message in guild ${player.guildId}`);
       return edited;
-    } catch {
-      // Fallback to sending a new message if the old one was deleted
+    } catch (err) {
+      print.debug(
+        `Could not edit existing now playing message in guild ${player.guildId}: ${err.message}`,
+      );
     }
   }
 
-  // 2. Otherwise, delete the old embed (if it still exists) and send a new one at the bottom
+  // 2. Delete old embed if present
   if (existingMsg) {
-    await existingMsg.delete().catch(() => null);
+    await existingMsg.delete().catch((err) => {
+      print.debug(
+        `Could not delete old now playing message in guild ${player.guildId}: ${err.message}`,
+      );
+      return null;
+    });
     player.nowPlayingMessage = null;
-    print.debug(`Deleted old now playing message in guild ${player.guildId}`);
   }
 
-  const sentMessage = await channel.send(messagePayload).catch(() => null);
+  // 3. Send immediately without waiting for thumbnail color extraction
+  const sentMessage = await channel.send(messagePayload).catch((err) => {
+    print.error(
+      `Failed to send now playing message in guild ${player.guildId}:`,
+      err,
+    );
+    return null;
+  });
+
+  if (!sentMessage) return null;
+
   print.debug(`Sent new now playing message in guild ${player.guildId}`);
   player.nowPlayingMessage = sentMessage;
+
+  // 4. Extract dominant color in the background and update the embed once ready
+  if (track.info.artworkUrl && !track._embedColor) {
+    getSafeAverageColor(track.info.artworkUrl).then(async (hexColor) => {
+      track._embedColor = hexColor;
+      if (
+        hexColor !== 0xfcfc80 &&
+        player.nowPlayingMessage?.id === sentMessage.id
+      ) {
+        const updatedPayload = await buildNowPlayingMessage(
+          player,
+          track,
+          player.position,
+        );
+        await sentMessage.edit(updatedPayload).catch(() => null);
+        print.debug(
+          `Updated now playing embed color to ${hexColor} in guild ${player.guildId}`,
+        );
+      }
+    });
+  }
+
   return sentMessage;
 }
 
