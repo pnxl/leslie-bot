@@ -111,6 +111,21 @@ module.exports = {
         );
         return interaction.update(updated);
       }
+      case "music_radio": {
+        player.autoplay = !player.autoplay;
+
+        const updated = await buildNowPlayingMessage(
+          player,
+          player.queue.current,
+          player.position,
+        );
+        print.debug(
+          `User ${interaction.user.tag} ${
+            player.autoplay ? "enabled" : "disabled"
+          } radio mode in guild ${interaction.guild.name}.`,
+        );
+        return interaction.update(updated);
+      }
     }
   },
 };

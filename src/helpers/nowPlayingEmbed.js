@@ -35,6 +35,7 @@ function createProgressBar(current, total, size = 25) {
 function buildPlayerControls(player) {
   const isPaused = player?.paused ?? false;
   const repeatMode = player?.repeatMode ?? "off";
+  const isAutoplay = player?.autoplay ?? false;
   const hasNextTrack = (player?.queue?.tracks?.length ?? 0) > 0;
 
   const pauseResumeBtn = new ButtonBuilder()
@@ -65,12 +66,17 @@ function buildPlayerControls(player) {
       repeatMode !== "off" ? ButtonStyle.Primary : ButtonStyle.Secondary,
     );
 
+  const radioBtn = new ButtonBuilder()
+    .setCustomId("music_radio")
+    .setEmoji(isAutoplay ? "1584612353578770524" : "1584612356510716045")
+    .setStyle(isAutoplay ? ButtonStyle.Success : ButtonStyle.Secondary);
+
   const buttons = [pauseResumeBtn];
 
   if (hasNextTrack) {
     buttons.push(skipBtn);
   }
-  buttons.push(stopBtn, loopBtn);
+  buttons.push(stopBtn, loopBtn, radioBtn);
 
   return new ActionRowBuilder().addComponents(buttons);
 }

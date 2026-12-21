@@ -8,6 +8,14 @@ module.exports = {
   async execute(player, track, payload, client) {
     clearInactivityTimer(player);
 
+    // Track song history so autoplay avoids repeats
+    if (!player.playedIdentifiers) {
+      player.playedIdentifiers = new Set();
+    }
+    if (track?.info?.identifier) {
+      player.playedIdentifiers.add(track.info.identifier);
+    }
+
     await sendOrUpdateNowPlaying(player, client, track, 0);
 
     print.debug(
