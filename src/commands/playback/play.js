@@ -63,9 +63,51 @@ module.exports = {
 
     if (!player.connected) await player.connect();
 
-    const res = await player.search({ query }, message.author);
+    const searchQuery = query.startsWith("http")
+      ? { query }
+      : { query, source: "ytmsearch" };
 
-    if (!res.tracks.length) {
+    const res = await player.search(searchQuery, message.author);
+
+    print.warn(JSON.stringify(res));
+
+    // 1. Handle Lavalink load errors (rate limits, private playlists, unavailable tracks)
+    if (res.loadType === "error") {
+      const cause = res.exception?.cause || "";
+      const errMsg = res.exception?.message || "unknown error";
+
+      print.warn(
+        `Failed to load query "${query}" in guild ${message.guild.name}: ${errMsg} (${cause})`,
+      );
+
+      // Clean up the empty player if nothing is playing yet
+      if (
+        !player.playing &&
+        !player.paused &&
+        player.queue.tracks.length === 0
+      ) {
+        await player.destroy();
+      }
+
+      if (cause.includes("429") || errMsg.includes("429")) {
+        return message.reply(
+          "spotify is rate-limiting requests right now—please wait a few minutes and try again!",
+        );
+      }
+
+      if (cause.includes("404") || errMsg.toLowerCase().includes("private")) {
+        return message.reply(
+          "i couldn't access that playlist or track—make sure it's set to **public**!",
+        );
+      }
+
+      return message.reply(
+        `something went wrong while loading that track: \`${errMsg}\``,
+      );
+    }
+
+    // 2. Handle genuine empty search results
+    if (!res.tracks || res.tracks.length === 0) {
       print.debug(
         `User ${message.author.tag} tried to play a song in guild ${message.guild.name}, but no results were found for query: ${query}`,
       );
