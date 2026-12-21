@@ -1,6 +1,6 @@
 const print = require("../../helpers/print");
 const { startInactivityTimer } = require("../../helpers/inactivityTimer");
-const { sendOrUpdateNowPlaying } = require("../../helpers/nowPlayingEmbed");
+const config = require("../../../config.json");
 
 module.exports = {
   name: "queueEnd",
@@ -19,9 +19,7 @@ module.exports = {
     const channel = client.channels.cache.get(player.textChannelId);
     if (channel) {
       await channel
-        .send(
-          `queue finished! add more songs with \`${client.config.prefix}play\`.`,
-        )
+        .send(`queue finished! add more songs with \`${config.prefix}play\`.`)
         .catch(() => null);
     }
   },

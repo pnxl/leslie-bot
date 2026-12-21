@@ -31,7 +31,7 @@ function startInactivityTimer(player, client, reasonText) {
     if (channel) {
       await channel
         .send(
-          `i left the voice channel because ${reasonText} for ${config.inactivityGracePeriodInMinutes} minutes. add more songs with \`${client.config.prefix}play\` to keep me around!`,
+          `i left the voice channel because ${reasonText} for ${config.inactivityGracePeriodInMinutes} minutes. add more songs with \`${config.prefix}play\` to keep me around!`,
         )
         .catch(() => null);
     }
