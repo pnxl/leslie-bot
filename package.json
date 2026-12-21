@@ -10,7 +10,6 @@
   },
   "main": "src/index.js",
   "scripts": {
-    "start": "pm2 start ./src/index.js",
-    "deploy": "node ./src/deploy.js"
+    "start": "pm2 start ./src/index.js"
   }
 }
