@@ -75,14 +75,15 @@ module.exports = {
           });
         }
 
+        interaction.channel.send(
+          `skipped **${player.queue.current.info.title}** by **${player.queue.current.info.author}**!\n-# (requested by ${interaction.user.displayName})`,
+        );
         await player.skip();
         await interaction.update({ components: [] });
         print.debug(
           `User ${interaction.user.tag} skipped the current song in guild ${interaction.guild.name}.`,
         );
-        return interaction.channel.send(
-          `skipped **${player.queue.current.info.title}** by **${player.queue.current.info.author}**!\n-# (requested by ${interaction.user.displayName})`,
-        );
+        break;
       }
       case "music_stop": {
         await player.destroy();

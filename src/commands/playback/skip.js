@@ -54,13 +54,22 @@ module.exports = {
         `skipped the last song in the queue!\n-# (requested by ${message.author.displayName})`,
       );
     } else {
-      player.skip(amount);
+      if (amount > 1) {
+        await message.channel.send(
+          `skipped **${amount}** songs!\n-# (requested by ${message.author.displayName})`,
+        );
+      } else {
+        await message.channel.send(
+          `skipped **${player.queue.current.info.title}** by **${player.queue.current.info.author}**!\n-# (requested by ${message.author.displayName})`,
+        );
+      }
+
+      await sendOrUpdateNowPlaying(player, client);
+
       print.debug(
-        `User ${message.author.tag} skipped ${amount} song${amount > 1 ? "s" : ""} in guild ${message.guild.name}.`,
+        `User ${message.author.tag} skipped ${amount} song(s) in guild ${message.guild.name}.`,
       );
-      await message.reply(
-        `skipped **${amount}** song${amount > 1 ? "s" : ""}!\n-# (requested by ${message.author.displayName})`,
-      );
+      await player.skip(amount);
     }
   },
 };
