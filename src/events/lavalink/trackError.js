@@ -40,7 +40,7 @@ module.exports = {
           if (channel) {
             await channel
               .send(
-                `⚠️ youtube blocked **${title}**—found a backup stream on soundcloud, playing that instead!`,
+                `youtube blocked me while i was trying to play **${title}** by **${artist}**—but i found a backup stream on soundcloud; playing that instead!`,
               )
               .catch(() => null);
           }
