@@ -8,6 +8,7 @@
 
 // Import the required modules and load from .env file
 const { Client, GatewayIntentBits, Collection } = require("discord.js");
+const { LavalinkManager } = require("lavalink-client");
 require("dotenv").config();
 
 // Clear the console when started
@@ -17,6 +18,7 @@ console.clear();
 const client = new Client({
   intents: [
     GatewayIntentBits.Guilds,
+    GatewayIntentBits.GuildVoiceStates,
     GatewayIntentBits.GuildMessages,
     GatewayIntentBits.MessageContent,
     GatewayIntentBits.GuildMembers,
@@ -24,14 +26,38 @@ const client = new Client({
 });
 client.commands = new Collection();
 
-require("./miscellaneous/print").setClient(client);
+require("./helpers/print").setClient(client);
+
+// Init lavalink on client
+client.lavalink = new LavalinkManager({
+  nodes: [
+    {
+      authorization: process.env.LAVALINK_PASSWORD || "youshallnotpass",
+      host: process.env.LAVALINK_HOST || "127.0.0.1",
+      port: parseInt(process.env.LAVALINK_PORT) || 2333,
+      id: "main",
+    },
+  ],
+  sendToShard: (guildId, payload) => {
+    const guild = client.guilds.cache.get(guildId);
+    if (guild) guild.shard.send(payload);
+  },
+  autoSkip: true,
+  client: {
+    id: process.env.CLIENT_ID,
+    username: "yuki",
+  },
+});
+
+client.on("raw", (packet) => client.lavalink.sendRawData(packet));
 
 // Create a new collection to store cooldowns for commands
 client.cooldowns = new Collection();
 
 // Call the command and event loader
 require("./miscellaneous/loader/command")(client);
-require("./miscellaneous/loader/event")(client);
+require("./miscellaneous/loader/discordEvent")(client);
+require("./miscellaneous/loader/lavalinkEvent")(client);
 
 // Finally, login to the Discord API
 client.login(process.env.BOT_TOKEN);

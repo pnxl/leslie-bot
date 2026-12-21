@@ -7,8 +7,8 @@
 
 // Import the required modules
 const { Events, Collection } = require("discord.js");
-const config = require("../../config.json");
-const print = require("../helpers/print");
+const config = require("../../../config.json");
+const print = require("../../helpers/print");
 
 // Export the command data for loader
 module.exports = {
@@ -90,7 +90,7 @@ module.exports = {
 
     try {
       // Try to execute the command
-      await cmd.execute(client, message, args);
+      await cmd.execute(message.client, message, args);
       print.debug(
         message.author.username +
           ` <${message.author.id}> ran ${config.prefix}${cmd.name}.`,

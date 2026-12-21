@@ -1,5 +1,5 @@
 /*
- * This file loads the events inside the /events
+ * This file loads the events inside the /events/discord
  * folder, and then pushes it to the main bot file
  * for listening
  *
@@ -13,8 +13,8 @@ const print = require("../../helpers/print");
 
 module.exports = async (client) => {
   // Define the path for commands folder and filter only .js files
-  const evnFile = readdirSync("./src/events/").filter((file) =>
-    file.endsWith(".js")
+  const evnFile = readdirSync("./src/events/discord").filter((file) =>
+    file.endsWith(".js"),
   );
 
   // Create arrays for event counting
@@ -22,10 +22,10 @@ module.exports = async (client) => {
   let evnOnce = 0;
 
   for (const f of evnFile) {
-    const loc = `../../events/${f}`;
+    const loc = `../../events/discord/${f}`;
     const evn = require(loc);
 
-    print.debug(`The event \`${f}\` has been loaded successfully!`);
+    print.debug(`The Discord event \`${f}\` has been loaded successfully!`);
 
     if (evn.once) {
       // If the event only happens once
@@ -39,6 +39,6 @@ module.exports = async (client) => {
   }
 
   print.log(
-    `Successfully loaded ${evnOnce} \`once\` and ${evnOn} \`on\` events.`
+    `Successfully loaded ${evnOnce} \`once\` and ${evnOn} \`on\` Discord events.`,
   );
 };

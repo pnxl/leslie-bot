@@ -15,7 +15,7 @@ module.exports = {
   name: "help",
   alias: [],
   description: "shows all commands or info about a specific command",
-  usage: "{cmdName} (command)",
+  usage: "{cmdName} [command]",
   cooldown: 0,
 
   // Execute the command asynchronously

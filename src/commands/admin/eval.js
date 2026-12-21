@@ -8,8 +8,8 @@
 
 // Import the required modules
 const { EmbedBuilder } = require("discord.js");
-const config = require("../../../../config.json");
-const print = require("../../../helpers/print");
+const config = require("../../../config.json");
+const print = require("../../helpers/print");
 const util = require("util");
 
 // Export the command data for loader
