@@ -39,7 +39,7 @@ module.exports = {
     } else {
       player.queue.add(res.tracks[0]);
       await message.reply(
-        `i've added **${res.tracks[0].info.title}** to the queue!`,
+        `i've added **${res.tracks[0].info.title}** by **${res.tracks[0].info.author}** to the queue!`,
       );
     }
 
