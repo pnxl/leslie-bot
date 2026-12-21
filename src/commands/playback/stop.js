@@ -1,4 +1,5 @@
 const print = require("../../helpers/print");
+const { setVoiceStatus } = require("../../helpers/voiceStatus");
 
 module.exports = {
   name: "stop",
@@ -28,6 +29,7 @@ module.exports = {
       );
     }
 
+    setVoiceStatus(client, player.voiceChannelId, "");
     await player.destroy();
     print.debug(
       `User ${message.author.tag} stopped playback and disconnected the bot from the voice channel in guild ${message.guild.name}.`,
