@@ -1,5 +1,6 @@
 const { Client, GatewayIntentBits, Collection } = require("discord.js");
 const { LavalinkManager } = require("lavalink-client");
+const print = require("./helpers/print");
 require("dotenv").config();
 
 console.clear();
@@ -42,6 +43,10 @@ client.lavalink = new LavalinkManager({
 });
 
 client.on("raw", (packet) => client.lavalink.sendRawData(packet));
+
+client.on("error", (err) => {
+  print.error("Discord Client Error:", err);
+});
 
 client.cooldowns = new Collection();
 
