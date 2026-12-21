@@ -13,8 +13,8 @@ module.exports = {
 
       const cmdName = args[1].toLowerCase();
       const cmd =
-        message.client.cmds.get(cmdName) ||
-        message.client.cmds.find(
+        message.client.commands.get(cmdName) ||
+        message.client.commands.find(
           (cmd) => cmd.alias && cmd.alias.includes(cmdName),
         );
 
@@ -47,11 +47,11 @@ module.exports = {
       });
     } else {
       const embed = new EmbedBuilder()
-        .setColor(0xb880fc)
+        .setColor(0xfcfc80)
         .setTitle("all commands");
 
       // Get commands from collection
-      for (const key of message.client.cmds) {
+      for (const key of message.client.commands) {
         const cmd = key[1];
 
         if (cmd.folder === "admin") {
