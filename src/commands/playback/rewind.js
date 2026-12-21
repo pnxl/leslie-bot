@@ -3,7 +3,7 @@ const {
   parseDurationOffsetToMs,
   formatTime,
 } = require("../../helpers/timeParser");
-const print = require("../helpers/print");
+const print = require("../../helpers/print");
 
 module.exports = {
   name: "rewind",

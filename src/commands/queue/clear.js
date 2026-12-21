@@ -1,4 +1,4 @@
-const print = require("../../utils/print.js");
+const print = require("../../helpers/print.js");
 const { sendOrUpdateNowPlaying } = require("../../helpers/nowPlayingEmbed");
 
 module.exports = {

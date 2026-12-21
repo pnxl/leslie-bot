@@ -1,4 +1,4 @@
-const print = require("../../utils/print.js");
+const print = require("../../helpers/print.js");
 
 module.exports = {
   name: "shuffle",
