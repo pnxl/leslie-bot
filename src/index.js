@@ -47,6 +47,13 @@ client.lavalink = new LavalinkManager({
     id: process.env.CLIENT_ID,
     username: "yuki",
   },
+  playerOptions: {
+    defaultSearchPlatform: "ytmsearch",
+    leaveOnEmpty: true,
+    leaveOnEnd: true,
+    leaveOnStop: true,
+    volume: 100,
+  },
 });
 
 client.on("raw", (packet) => client.lavalink.sendRawData(packet));
