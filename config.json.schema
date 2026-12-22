@@ -4,9 +4,9 @@
   "logChannelId": "",
   "prefix": "$",
   "ownerId": "",
-  "repository": ""
-  "inactivityGracePeriodInMinutes": 15
-  "emptyChannelGracePeriodInMinutes": 1
+  "repository": "https://github.com/pnxl/leslie-bot",
+  "inactivityGracePeriodInMinutes": 15,
+  "emptyChannelGracePeriodInMinutes": 1,
   "idleStatuses": "set in src/helpers/presenceManager.js",
   "idleStatusRotationSpeedInMinutes": 5
 }
