@@ -40,13 +40,13 @@ module.exports = {
     if (!interaction.isButton()) return;
     if (!interaction.customId.startsWith("music_")) return;
 
+    const client = interaction.client;
+    const player = client.lavalink.getPlayer(interaction.guild.id);
+
     if (!client.lavalink?.useable) {
       // Acknowledge silently without replying or crashing
       return interaction.deferUpdate().catch(() => null);
     }
-
-    const client = interaction.client;
-    const player = client.lavalink.getPlayer(interaction.guild.id);
 
     if (!player || !player.queue.current) {
       print.debug(
