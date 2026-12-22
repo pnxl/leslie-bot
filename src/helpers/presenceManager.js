@@ -84,9 +84,15 @@ function updateBotPresence(client) {
     }
 
     const title = activeTrack.info.title || "music";
+    // Discord caps activity names at 128 characters
     client.user.setPresence({
       status: "online",
-      activities: [{ name: title.slice(0, 128), type: ActivityType.Listening }],
+      activities: [
+        {
+          name: `${title.slice(0, 120)} | ${config.prefix}help`,
+          type: ActivityType.Listening,
+        },
+      ],
     });
   } else {
     if (!cycleTimer) {
