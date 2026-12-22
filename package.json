@@ -7,8 +7,7 @@
     "fast-average-color-node": "^3.2.0",
     "gradient-string": "^2.0.2",
     "lavalink-client": "^2.11.2",
-    "pm2": "^7.1.4",
-    "systeminformation": "^5.21.22"
+    "pm2": "^7.1.4"
   },
   "main": "src/index.js",
   "scripts": {

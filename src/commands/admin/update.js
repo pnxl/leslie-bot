@@ -1,4 +1,3 @@
-const si = require("systeminformation");
 const { execSync } = require("child_process");
 const { ActionRowBuilder, ButtonStyle, ButtonBuilder } = require("discord.js");
 const print = require("../../helpers/print");
