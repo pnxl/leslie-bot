@@ -99,7 +99,7 @@ function buildPlayerControls(player) {
 }
 
 async function getSafeAverageColor(url, timeoutMs = 1500) {
-  if (!url) return 0xfcfc80;
+  if (!url) return 0x44454c;
 
   // Normalize YouTube .webp thumbnail URLs to .jpg so sharp/fast-average-color supports them
   const cleanUrl = url.replace(
@@ -112,17 +112,17 @@ async function getSafeAverageColor(url, timeoutMs = 1500) {
 
   try {
     const res = await fetch(cleanUrl, { signal: controller.signal });
-    if (!res.ok) return 0xfcfc80;
+    if (!res.ok) return 0x44454c;
 
     const contentType = res.headers.get("content-type") || "";
-    if (!contentType.startsWith("image/")) return 0xfcfc80;
+    if (!contentType.startsWith("image/")) return 0x44454c;
 
     const buffer = Buffer.from(await res.arrayBuffer());
     const colour = await getAverageColor(buffer);
     return colour.hex;
   } catch (err) {
     print.debug(`Skipped thumbnail color extraction: ${err.message}`);
-    return 0xfcfc80;
+    return 0x44454c;
   } finally {
     clearTimeout(timer);
   }
@@ -140,7 +140,7 @@ async function buildNowPlayingMessage(player, track, currentPosition = 0) {
     .setAuthor({ name: "now playing..." })
     .setTitle(`${title} – ${author}`)
     .setDescription(progressText)
-    .setColor(track._embedColor || 0xfcfc80)
+    .setColor(track._embedColor || 0x44454c)
     .setTimestamp();
 
   if (uri) embed.setURL(uri);
@@ -234,7 +234,7 @@ async function sendOrUpdateNowPlaying(
     getSafeAverageColor(track.info.artworkUrl).then(async (hexColor) => {
       track._embedColor = hexColor;
       if (
-        hexColor !== 0xfcfc80 &&
+        hexColor !== 0x44454c &&
         player.nowPlayingMessage?.id === sentMessage.id
       ) {
         const updatedPayload = await buildNowPlayingMessage(
