@@ -4,8 +4,8 @@ const print = require("../../helpers/print");
 module.exports = {
   name: "play",
   alias: ["p"],
-  description: "plays a song or playlist",
-  usage: "{cmdName} <query>",
+  description: "plays a song/playlist or resumes paused playback",
+  usage: "{cmdName} [query|url]",
   cooldown: 1,
 
   async execute(client, message, args) {

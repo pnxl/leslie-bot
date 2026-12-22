@@ -8,7 +8,7 @@ const print = require("../../helpers/print");
 module.exports = {
   name: "resume",
   alias: ["unpause", "continue"],
-  description: "resumes the current song",
+  description: "resumes the playback",
   usage: "{cmdName}",
   cooldown: 1,
 

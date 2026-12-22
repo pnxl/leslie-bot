@@ -9,7 +9,7 @@ const print = require("../../helpers/print");
 module.exports = {
   name: "pause",
   alias: ["hold", "wait"],
-  description: "pause or resume the current song",
+  description: "pauses or resumes the playback",
   usage: "{cmdName}",
   cooldown: 1,
 
