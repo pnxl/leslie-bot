@@ -196,7 +196,7 @@ module.exports = {
   name: "lyrics",
   aliases: ["ly", "lyric"],
   description: "show lyrics for the current song or a searched track",
-  usage: "$lyrics [song | live]",
+  usage: "{cmdName} [song | live]",
   cleanTrackTitle,
   paginateLyrics,
   fetchLyricsFromLrclib,
