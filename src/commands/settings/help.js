@@ -9,7 +9,7 @@ module.exports = {
   cooldown: 0,
   async execute(client, message, args) {
     if (args.length > 1) {
-      const embed = new EmbedBuilder().setColor(0xb880fc);
+      const embed = new EmbedBuilder().setColor(0xfcfc80);
 
       const cmdName = args[1].toLowerCase();
       const cmd =
