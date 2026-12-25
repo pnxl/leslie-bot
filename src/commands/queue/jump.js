@@ -1,8 +1,8 @@
 const print = require("../../helpers/print");
 
 module.exports = {
-  name: "skipto",
-  alias: ["st", "jump"],
+  name: "jump",
+  alias: ["st", "skipto"],
   description: "jumps directly to a specific song number in the queue",
   usage: "{cmdName} <position>",
   cooldown: 1,
