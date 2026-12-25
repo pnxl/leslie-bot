@@ -54,7 +54,7 @@ module.exports = {
       for (const key of message.client.commands) {
         const cmd = key[1];
 
-        if (cmd.folder === "admin") {
+        if (cmd.hidden === true) {
           continue;
         } else {
           embed.addFields({

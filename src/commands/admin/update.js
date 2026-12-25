@@ -9,7 +9,7 @@ module.exports = {
   description: "Pulls the latest commit from git.",
   usage: "{cmdName}",
   cooldown: 0,
-
+  hidden: true,
   async execute(client, message, args) {
     await message.channel.sendTyping();
 
