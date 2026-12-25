@@ -1,4 +1,5 @@
 const print = require("../../helpers/print");
+const emojis = require("../../../emojis.json");
 const { sendOrUpdateNowPlaying } = require("../../helpers/nowPlayingEmbed");
 const { clearInactivityTimer } = require("../../helpers/inactivityTimer");
 const { setVoiceStatus } = require("../../helpers/voiceStatus");
@@ -21,7 +22,7 @@ module.exports = {
     await setVoiceStatus(
       client,
       player.voiceChannelId,
-      `<:leslie_listening:1584617672841367712> ${track.info.title} – ${track.info.author}`,
+      `<:listening:${emojis.listening}> ${track.info.title} – ${track.info.author}`,
     );
 
     await sendOrUpdateNowPlaying(player, client, track, 0);

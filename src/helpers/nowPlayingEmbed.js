@@ -5,6 +5,7 @@ const {
   ButtonStyle,
 } = require("discord.js");
 const { getAverageColor } = require("fast-average-color-node");
+const emojis = require("../../emojis.json");
 const print = require("./print");
 
 function formatTime(ms) {
@@ -40,17 +41,17 @@ function buildPlayerControls(player) {
 
   const pauseResumeBtn = new ButtonBuilder()
     .setCustomId("music_pause_resume")
-    .setEmoji(isPaused ? "1584562252441452666" : "1584561688718352475")
+    .setEmoji(isPaused ? emojis.pause : emojis.resume)
     .setStyle(isPaused ? ButtonStyle.Success : ButtonStyle.Secondary);
 
   const skipBtn = new ButtonBuilder()
     .setCustomId("music_skip")
-    .setEmoji("1584562289045143642")
+    .setEmoji(emojis.skip)
     .setStyle(ButtonStyle.Secondary);
 
   const stopBtn = new ButtonBuilder()
     .setCustomId("music_stop")
-    .setEmoji("1584562581618557070")
+    .setEmoji(emojis.stop)
     .setStyle(ButtonStyle.Danger);
 
   const loopBtn = new ButtonBuilder()
@@ -58,9 +59,9 @@ function buildPlayerControls(player) {
     .setEmoji(
       repeatMode !== "off"
         ? repeatMode === "track"
-          ? "1584562981705097246"
-          : "1584562602103799950"
-        : "1584562592494395484",
+          ? emojis.looptrack
+          : emojis.loopon
+        : emojis.loopoff,
     )
     .setStyle(
       repeatMode !== "off" ? ButtonStyle.Primary : ButtonStyle.Secondary,
@@ -68,17 +69,17 @@ function buildPlayerControls(player) {
 
   const lyricsBtn = new ButtonBuilder()
     .setCustomId("music_lyrics")
-    .setEmoji("1584641779838226523")
+    .setEmoji(emojis.lyrics)
     .setStyle(ButtonStyle.Secondary);
 
   const radioBtn = new ButtonBuilder()
     .setCustomId("music_radio")
-    .setEmoji(isAutoplay ? "1584612353578770524" : "1584612356510716045")
+    .setEmoji(isAutoplay ? emojis.radioon : emojis.radiooff)
     .setStyle(isAutoplay ? ButtonStyle.Success : ButtonStyle.Secondary);
 
   const queueBtn = new ButtonBuilder()
     .setCustomId("music_queue")
-    .setEmoji("1584613909753495612")
+    .setEmoji(emojis.queue)
     .setStyle(ButtonStyle.Secondary);
 
   // buttons are split into two rows to avoid Discord's 5-button-per-row limit

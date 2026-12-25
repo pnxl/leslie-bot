@@ -81,13 +81,13 @@ function buildQueuePage(player, page = 0) {
 
   const prevBtn = new ButtonBuilder()
     .setCustomId("queue_prev")
-    .setEmoji("1584593992396578973")
+    .setEmoji(emojis.prevpage)
     .setStyle(ButtonStyle.Secondary)
     .setDisabled(safePage === 0);
 
   const nextBtn = new ButtonBuilder()
     .setCustomId("queue_next")
-    .setEmoji("1584593989640781824")
+    .setEmoji(emojis.nextpage)
     .setStyle(ButtonStyle.Secondary)
     .setDisabled(safePage >= totalPages - 1);
 

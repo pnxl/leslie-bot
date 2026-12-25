@@ -127,12 +127,12 @@ module.exports = {
           new ActionRowBuilder().addComponents(
             new ButtonBuilder()
               .setCustomId("np_lyrics_prev")
-              .setEmoji("1584593992396578973")
+              .setEmoji(emojis.prevpage)
               .setStyle(ButtonStyle.Secondary)
               .setDisabled(pageIdx === 0),
             new ButtonBuilder()
               .setCustomId("np_lyrics_next")
-              .setEmoji("1584593989640781824")
+              .setEmoji(emojis.nextpage)
               .setStyle(ButtonStyle.Secondary)
               .setDisabled(pageIdx >= pages.length - 1),
           );

@@ -92,7 +92,24 @@ lavalink:
 
 ### Running the Bot
 
-1.  **Clone the repository and install dependencies**
+1.  **Creating a new application in the Discord Developer Portal**
+    - Go to the [Discord Developer Portal](https://discord.com/developers/applications) and click **New Application**.
+    - Give your application a name (e.g., "Leslie") and click **Create**.
+    - Navigate to the **Bot** tab and click **Add Bot**, then confirm by clicking **Yes, do it!**.
+    - Under the **Token** section, click **Copy** to copy your bot token. You'll need this for your `.env` file.
+    - Under the **OAuth2** tab, select **URL Generator**, choose the `bot` scope, and select the following permissions:
+      - Send Messages
+      - Embed Links
+      - Attach Files
+      - Use External Emojis
+      - Read Message History
+      - Connect
+      - Speak
+      - Set Voice Channel Status
+    - Under the **Emojis** tab, upload emojis for the bot's now playing embed, you'll want to take note of the emoji IDs. Unfortunately, I can't provide mine due to licensing restrictions, but you can find free-to-use emojis on [Discord Emoji](https://discordemoji.com/) or [Emoji.gg](https://emoji.gg/).
+    - Copy the generated URL and open it in your browser to invite your bot to your server.
+
+2.  **Clone the repository and install dependencies**
 
     ```bash
     git clone https://github.com/pnxl/leslie-bot.git
@@ -100,7 +117,7 @@ lavalink:
     npm install
     ```
 
-2.  **Populating environment variables**
+3.  **Populating environment variables**
 
     Create a `.env` file in the project root:
 
@@ -112,7 +129,7 @@ lavalink:
     LAVALINK_PORT=2333
     ```
 
-3.  **Providing settings for the bot**
+4.  **Providing settings for the bot**
 
     Create a `config.json` file in the project root:
 
@@ -131,7 +148,30 @@ lavalink:
     }
     ```
 
-4.  **Starting Leslie**
+5.  **Providing emojis for the bot**
+
+    Create an `emojis.json` file in the project root:
+
+    ```json
+    {
+      "forward": "forward_emoji_id",
+      "listening": "listening_emoji_id",
+      "loopoff": "loopoff_emoji_id",
+      "loopon": "loopon_emoji_id",
+      "looptrack": "looptack_emoji_id",
+      "lyrics": "lyrics_emoji_id",
+      "nextpage": "nextpage_emoji_id",
+      "pause": "pause_emoji_id",
+      "prevpage": "prevpage_emoji_id",
+      "queue": "queue_emoji_id",
+      "radiooff": "radiooff_emoji_id",
+      "radioon": "radioon_emoji_id",
+      "resume": "resume_emoji_id",
+      "stop": "stop_emoji_id"
+    }
+    ```
+
+6.  **Starting Leslie**
 
     ```bash
     node src/index.js

@@ -1,0 +1,16 @@
+{
+  "forward": "forward_emoji_id",
+  "listening": "listening_emoji_id",
+  "loopoff": "loopoff_emoji_id",
+  "loopon": "loopon_emoji_id",
+  "looptrack": "looptack_emoji_id",
+  "lyrics": "lyrics_emoji_id",
+  "nextpage": "nextpage_emoji_id",
+  "pause": "pause_emoji_id",
+  "prevpage": "prevpage_emoji_id",
+  "queue": "queue_emoji_id",
+  "radiooff": "radiooff_emoji_id",
+  "radioon": "radioon_emoji_id",
+  "resume": "resume_emoji_id",
+  "stop": "stop_emoji_id"
+}

@@ -5,6 +5,7 @@ const {
   ButtonStyle,
   ComponentType,
 } = require("discord.js");
+const emojis = require("../../../emojis.json");
 const print = require("../../helpers/print");
 
 // Clean common YouTube/Spotify title noise so LRCLIB matches accurately
@@ -335,12 +336,12 @@ module.exports = {
           buttons.push(
             new ButtonBuilder()
               .setCustomId("lyrics_prev")
-              .setEmoji("1584593992396578973")
+              .setEmoji(emojis.prevpage)
               .setStyle(ButtonStyle.Secondary)
               .setDisabled(pageIdx === 0),
             new ButtonBuilder()
               .setCustomId("lyrics_next")
-              .setEmoji("1584593989640781824")
+              .setEmoji(emojis.nextpage)
               .setStyle(ButtonStyle.Secondary)
               .setDisabled(pageIdx >= pages.length - 1),
           );
