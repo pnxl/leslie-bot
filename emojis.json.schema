@@ -1,5 +1,5 @@
 {
-  "forward": "forward_emoji_id",
+  "skip": "skip_emoji_id",
   "listening": "listening_emoji_id",
   "loopoff": "loopoff_emoji_id",
   "loopon": "loopon_emoji_id",
